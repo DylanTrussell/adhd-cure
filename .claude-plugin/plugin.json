@@ -1,7 +1,7 @@
 {
   "name": "adhd-cure",
-  "version": "1.0.0",
-  "description": "Action-first output shaping: the recommendation up top, numbered steps with time estimates, one labelled Why block, one small next action.",
+  "version": "1.1.0",
+  "description": "Action-first output shaping (adhd-cure) plus reskin-ui, a design skill that re-skins library components against your own style.md.",
   "author": {
     "name": "Dylan Trussell"
   },

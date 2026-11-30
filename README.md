@@ -27,6 +27,10 @@ that needed defending — and puts it after the steps so you can skip it.
 >
 > **Next:** run `grep -c "=== 'it'" js/*.js` — that sizes step 1 exactly.
 
+## Also in this repo
+
+- **`reskin-ui`** (`skills/reskin-ui/SKILL.md`): builds UI from shadcn/ui, beui.dev and rareui.com components, re-skinned against a one-page `style.md` you write from three non-web references, then loops on screenshots until no default-library tells remain.
+
 ## Install
 
 In an interactive Claude Code terminal:
