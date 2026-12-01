@@ -650,7 +650,7 @@ async function handleApi(ctx, path, request, url) {
         // revision is still by the seed pipeline, so a real person's edit is
         // never overwritten, and never when the text is already identical.
         const cur = await db.currentRevision(env.DB, existing);
-        if (!cur || !SEED_AUTHORS.has(cur.user_text)) { results.push({ title, skipped: 'edited by a person' }); continue; }
+        if (!cur || (!p.force && !SEED_AUTHORS.has(cur.user_text))) { results.push({ title, skipped: 'edited by a person' }); continue; }
         if (cur.content === p.content) { results.push({ title, skipped: 'unchanged' }); continue; }
         await db.saveEdit(env.DB, {
           ns, title, content: p.content, projectName: site.project,

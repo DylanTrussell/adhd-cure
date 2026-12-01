@@ -42,6 +42,7 @@ const args = process.argv.slice(2);
 const argOf = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
 const SITE = (argOf('--site', process.env.SITE || 'https://witipedia.co')).replace(/\/$/, '');
 const SITE_NAME = process.env.SITE_NAME || 'Witipedia';
+const FORCE = args.includes('--force');   // also replace pages a person has edited (history is kept)
 const TOKEN = process.env.SEED_IMPORT_TOKEN || '';
 
 if (!TOKEN) {
@@ -92,7 +93,7 @@ function rewritePages() {
   return files.map((f) => {
     const base = f.replace(/\.txt$/, '');
     const title = TITLE_FIX[base] || base.replace(/_/g, ' ');
-    return { ns: 0, title: sub(title), content: sub(readFileSync(new URL(f, dir), 'utf8')), comment: 'rewritten after review', replace: true };
+    return { ns: 0, title: sub(title), content: sub(readFileSync(new URL(f, dir), 'utf8')), comment: 'rewritten after review', replace: true, force: FORCE };
   });
 }
 
